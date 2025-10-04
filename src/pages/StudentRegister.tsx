@@ -9,11 +9,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { GraduationCap, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import PasswordStrengthMeter from "@/components/PasswordStrengthMeter";
 
 const StudentRegister = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [isPasswordStrong, setIsPasswordStrong] = useState(false);
   const [formData, setFormData] = useState({
     firstname: "",
     lastname: "",
@@ -313,6 +315,10 @@ const StudentRegister = () => {
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     required
+                  />
+                  <PasswordStrengthMeter 
+                    password={formData.password}
+                    onStrengthChange={setIsPasswordStrong}
                   />
                 </div>
 

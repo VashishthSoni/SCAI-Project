@@ -9,11 +9,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Users, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import PasswordStrengthMeter from "@/components/PasswordStrengthMeter";
 
 const FacultyRegister = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [isPasswordStrong, setIsPasswordStrong] = useState(false);
   const [formData, setFormData] = useState({
     firstname: "",
     lastname: "",
@@ -286,6 +288,10 @@ const FacultyRegister = () => {
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     required
+                  />
+                  <PasswordStrengthMeter 
+                    password={formData.password}
+                    onStrengthChange={setIsPasswordStrong}
                   />
                 </div>
 
